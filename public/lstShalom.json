@@ -40,6 +40,10 @@
     "Direccion": "Jr. Candelaria Villar N. 631, Ref. Esquina Con Con Jr. Huaylas Casa De 4 Pisos Amarillo"
   },
   {
+    "Agencia": "Ancash / Huaraz / Independencia / Palmira",
+    "Direccion": "Av. Centenario N°2371 – Barrio Palmira, Ref. Al Costado De Venta De Comidas Plaza Norte"
+  },
+  {
     "Agencia": "Ancash / Huari / Huari / Huari",
     "Direccion": "Av. Circunvalación Baja N.° 865. Ref: Frente A La Plaza De Toros."
   },
@@ -697,7 +701,7 @@
   },
   {
     "Agencia": "La Libertad / Chepen / Pacanga / Pacanguilla",
-    "Direccion": "Carretera Panamericana # 835 - Urb. Pacanguilla - Distrito Pacanga, Referencia: En La Misma Panamericana"
+    "Direccion": "Carretera Panamericana N.° 1049 Urb. Pacanguilla. Ref. A Una Cdra. Del Establecimiento De Salud Pacanguilla."
   },
   {
     "Agencia": "La Libertad / Otuzco / Otuzco / Otuzco",
@@ -1557,7 +1561,7 @@
   },
   {
     "Agencia": "Loreto / Maynas / Iquitos San Juan Bautista / Av Jose A. Quiñones",
-    "Direccion": "Av. José Abelardo Quiñones # 2475 San Juan Bautista - Maynas - Loreto, Ref. Frente A La Universidad Científica Del Perú (UCP)"
+    "Direccion": "Calle Miraflores 3, Ap Comunidad Camp. Ref. Calle Miraflores Con Av. José Abelardo Quiñones Al Costado De La Discoteca Kali."
   },
   {
     "Agencia": "Loreto / Maynas / Iquitos San Juan Bautista / Av Participacion Parcela",
