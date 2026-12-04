@@ -1031,6 +1031,7 @@ const app = {
                     "LARGO": 0,
                     "PESO": 0,
                     "CANTIDAD": "1",
+                    "DECLARACION JURADA": null,
                 };
             });
             fileName = `CargaMasiva_Shalom_${new Date().toISOString().slice(0, 10)}.xlsx`;
