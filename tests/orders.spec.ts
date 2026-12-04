@@ -249,6 +249,45 @@ async function setFilterTodos(page: Page): Promise<void> {
   await page.click('#filter-dropdown-menu button:has-text("TODOS")');
 }
 
+// login.html loads Tailwind (cdn.tailwindcss.com) and Lucide (unpkg.com) from
+// public CDNs. Stub both so the suite runs offline / behind restrictive proxies
+// and is not at the mercy of `lucide@latest`. Only the display utilities the
+// tests' visibility assertions rely on are reproduced.
+const TAILWIND_STUB = `
+window.tailwind = { config: {} };
+(function () {
+  var bp = { sm: 640, md: 768, lg: 1024, xl: 1280 };
+  var displays = ['block', 'flex', 'grid', 'inline', 'inline-block', 'inline-flex', 'table'];
+  var css = '.hidden{display:none!important}.opacity-0{opacity:0}';
+  Object.keys(bp).forEach(function (k) {
+    css += '@media (min-width:' + bp[k] + 'px){';
+    displays.forEach(function (d) { css += '.' + k + '\\\\:' + d + '{display:' + d + '!important}'; });
+    css += '.' + k + '\\\\:hidden{display:none!important}}';
+  });
+  var s = document.createElement('style');
+  s.textContent = css;
+  document.head.appendChild(s);
+})();
+`;
+const LUCIDE_STUB = 'window.lucide = { createIcons: function () {} };';
+
+async function stubCdnAssets(page: Page): Promise<void> {
+  await page.route('**/cdn.tailwindcss.com/**', (route) =>
+    route.fulfill({ body: TAILWIND_STUB, contentType: 'application/javascript' }),
+  );
+  await page.route('**/unpkg.com/lucide**', (route) =>
+    route.fulfill({ body: LUCIDE_STUB, contentType: 'application/javascript' }),
+  );
+  // Web fonts are cosmetic; don't let a blocked font host stall page load.
+  await page.route(/fonts\.(googleapis|gstatic)\.com/, (route) => route.abort());
+}
+
+// Registered at file level so it runs before every describe's own beforeEach
+// (which navigates to /login).
+test.beforeEach(async ({ page }) => {
+  await stubCdnAssets(page);
+});
+
 // Serve SheetJS from the local node_modules instead of the CDN
 async function mockSheetJs(page: Page): Promise<void> {
   const sheetJsPath = path.resolve(
@@ -502,13 +541,40 @@ test.describe('Orders tab — creation date (fecha de creación)', () => {
 
     const rows = await exportRows(page, 'Shalom');
 
+    // Exact column set and order of Shalom's bulk-upload template
     const headers = rows[0] as string[];
-    expect(headers[0]).toBe('DESTINATARIO (DOC)');
+    expect(headers).toEqual([
+      'DESTINATARIO (DOC)',
+      'TELF. DESTINATARIO',
+      'CONTACTO (DOC)',
+      'TELF. CONTACTO',
+      'NRO GRR',
+      'ORIGEN',
+      'DESTINO',
+      'MERCADERIA',
+      'ALTO',
+      'ANCHO',
+      'LARGO',
+      'PESO',
+      'CANTIDAD',
+      'DECLARACION JURADA',
+    ]);
     expect(headers).not.toContain('Fecha de Creación');
-    expect(headers[headers.length - 1]).toBe('DECLARACION JURADA');
+
     // Only Maria Diaz (o3) is a Shalom order in the fixture
-    const shalomRows = rows.slice(1).filter((r) => r[0] === '33333333');
-    expect(shalomRows).toHaveLength(1);
+    const dataRows = rows.slice(1);
+    expect(dataRows).toHaveLength(1);
+    const row = dataRows[0];
+    const cell = (h: string) => row[headers.indexOf(h)];
+    expect(cell('DESTINATARIO (DOC)')).toBe('33333333');
+    expect(String(cell('TELF. DESTINATARIO'))).toBe('987333333');
+    expect(cell('DESTINO')).toBe('SURCO');
+    expect([cell('ALTO'), cell('ANCHO'), cell('LARGO'), cell('PESO')]).toEqual([0, 0, 0, 0]);
+    expect(cell('CANTIDAD')).toBe('1');
+    // Blank columns, DECLARACION JURADA included, are left for the merchant to fill
+    for (const h of ['CONTACTO (DOC)', 'TELF. CONTACTO', 'NRO GRR', 'ORIGEN', 'MERCADERIA', 'DECLARACION JURADA']) {
+      expect(cell(h) ?? '').toBe('');
+    }
   });
 });
 
