@@ -505,6 +505,7 @@ test.describe('Orders tab — creation date (fecha de creación)', () => {
     const headers = rows[0] as string[];
     expect(headers[0]).toBe('DESTINATARIO (DOC)');
     expect(headers).not.toContain('Fecha de Creación');
+    expect(headers[headers.length - 1]).toBe('DECLARACION JURADA');
     // Only Maria Diaz (o3) is a Shalom order in the fixture
     const shalomRows = rows.slice(1).filter((r) => r[0] === '33333333');
     expect(shalomRows).toHaveLength(1);
