@@ -289,7 +289,7 @@
   },
   {
     "Agencia": "Cajamarca / Celendin / Celendin / Celendin",
-    "Direccion": "Jr. Pedro Ortiz Montoya 148, Referencia: Esquina Con Av. Amazonas"
+    "Direccion": "Jirón San Juan N.° 623. Ref. Esquina Con Jirón José Gálvez Y A Una Cdra. Del Pedagógico."
   },
   {
     "Agencia": "Cajamarca / Chota / Chota / Chota",
@@ -642,6 +642,10 @@
   {
     "Agencia": "Junin / Huancayo / El Tambo / Pio  Pata",
     "Direccion": "Av. Huancavelica 1201, El Tambo - Huancayo - Junín, Ref. Esquina Con El Jr. La Victoria"
+  },
+  {
+    "Agencia": "Junin / Huancayo / Huancayo / Av Palian",
+    "Direccion": "Av. Palián Mz. G - Lt. 22, Ref. A Dos Cdras. Del Colegio Asunción De Palián"
   },
   {
     "Agencia": "Junin / Huancayo / Huancayo / Huancayo Jr. Ica",
