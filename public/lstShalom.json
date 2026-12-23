@@ -336,6 +336,10 @@
     "Direccion": "Av. Elmer Faucett 1641 - Urb. Jardines Virú Mz. B Lt 46, Bellavista - Callao, Ref. A 2 Cuadras Del Cruce De Av. Faucett Con Av. Venezuela"
   },
   {
+    "Agencia": "Callao / Callao / Bellavista / Av. José Galvez Bellavista",
+    "Direccion": "Av. Jose Galvez 1383 - Bellavista, Callao - Callao, Ref. A 2 Cdrs. De Farenet Del Óvalo La Perla"
+  },
+  {
     "Agencia": "Callao / Callao / Callao / Av  Quilca",
     "Direccion": "Unidad Inmobiliaria N° 1, Av. Quilca Mz. G Sub Lt. 11c, Urb. Aeropuerto – Segundo Sector - Callao, Ref. Cruce Con Calle 1, Frente A La Iglesia De Testigos De Jehová"
   },
@@ -752,6 +756,10 @@
     "Direccion": "Av. Hermanos Angulo 628, Trujillo, Ref. A Espaldas De La Municipalidad El Porvenir"
   },
   {
+    "Agencia": "La Libertad / Trujillo / El Porvenir / Av Manco Inca",
+    "Direccion": "Calle Manco Inca 0522 Pp .Jj, Ref. Cruce Con Av. Pumacahua Y A 1 Cdra. De Sedalib"
+  },
+  {
     "Agencia": "La Libertad / Trujillo / El Porvenir / Av. 12 De Noviembre",
     "Direccion": "Av. 12 De Noviembre M. W Lote 19 Mz. 3a, El Porvenir - Trujillo - La Libertad, Ref. Al Frente Del Completo Deportivo José Caipo"
   },
@@ -854,6 +862,10 @@
   {
     "Agencia": "Lambayeque / Chiclayo / La Victoria / Av Victor R. Haya Co",
     "Direccion": "Av. Víctor Raul Haya De La Torre 2470 La Victoria - Chiclayo Referencia : Entre La Via Evitamiento Y Panamericana"
+  },
+  {
+    "Agencia": "Lambayeque / Chiclayo / La Victoria / Chosica Del Norte Co",
+    "Direccion": "Mz. 1 Lote 1c-2 Urb. Lotizacion Chosica Del Norte, Ref. A Media Cdra. De La Intersección Con Calle San Martin / A Unos Mts. De Alborada Eventos Y Recepciones"
   },
   {
     "Agencia": "Lambayeque / Chiclayo / Monsefu / Monsefu",
@@ -964,8 +976,8 @@
     "Direccion": "Av. Mercedes Indacochea 1276 Huacho - Huaura - Lima, Ref. Intersección Con Pedro Ruiz Gallo, A 2 Cdras. De La Universidad Nacional José Faustino Sánchez Carrión"
   },
   {
-    "Agencia": "Lima / Huaura / Huacho / Salaverry Huacho Co",
-    "Direccion": "Prolongación Salaverry N° 764 Huacho - Referencia : Cruce Con La Av La Paz"
+    "Agencia": "Lima / Huaura / Huacho / San Martín Huacho Co",
+    "Direccion": "Prolongación San Martín N.° 1087, Ref. Al Frente De La Pazuela Víctor Raúl Haya De La Torre."
   },
   {
     "Agencia": "Lima / Huaura / Huaura / Huaura",
